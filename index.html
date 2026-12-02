@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>异步骨架与渐进替换 · Web Components</title>
+    <link rel="stylesheet" href="/src/demo.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1>异步内容加载演示</h1>
+      <p class="lede">
+        骨架延迟出现且有最短展示时长；标题、按钮与列表在数据到达前后占位一致；
+        错误态保留可操作框架，重试不重复插入标题、不丢失滚动锚点。
+      </p>
+
+      <section class="controls" aria-label="场景控制">
+        <button type="button" data-scenario="fast">快速成功（无骨架）</button>
+        <button type="button" data-scenario="slow">慢速成功（骨架 + 渐进替换）</button>
+        <button type="button" data-scenario="fail-once">首次失败后重试成功</button>
+        <button type="button" data-scenario="mid-fail">分片中断（保留部分内容）</button>
+      </section>
+
+      <div class="spacer" aria-hidden="true"></div>
+
+      <async-article rows="6" skeleton-delay="200" min-skeleton="450"></async-article>
+
+      <div class="spacer tall" aria-hidden="true"></div>
+
+      <section class="checklist">
+        <h2>验收要点</h2>
+        <ul>
+          <li>快速成功：骨架动画从未激活，无闪烁。</li>
+          <li>慢速成功：骨架至少展示 450ms，列表逐条就地替换，无布局跳动。</li>
+          <li>失败状态：标题与列表外框保留，重试按钮可操作。</li>
+          <li>重试成功：h2 始终只有一个，滚动位置保持不变。</li>
+        </ul>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
