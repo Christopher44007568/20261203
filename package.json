@@ -1,0 +1,27 @@
+{
+  "name": "local-flag-panel",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "仅用于本地的 Vue 3 + TypeScript 功能开关配置面板（作用域 / 默认值 / 依赖 / 回退 / 导入冲突逐项决策）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "@vue/test-utils": "^2.4.6",
+    "jsdom": "^25.0.1",
+    "typescript": "~5.7.2",
+    "vite": "^6.3.5",
+    "vitest": "^3.0.5",
+    "vue-tsc": "^2.2.0"
+  }
+}
