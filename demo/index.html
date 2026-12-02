@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>布局记忆器 Demo</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; height: 100vh; display: flex; flex-direction: column; }
+    toolbar { display: flex; gap: .5rem; padding: .5rem; background: #1f2937; color: #fff; align-items: center; flex-wrap: wrap; }
+    toolbar button { font: inherit; }
+    #status { font-size: .85rem; opacity: .85; }
+    .stage { flex: 1; min-height: 0; padding: 12px; box-sizing: border-box; overflow: auto; }
+    /* 嵌套场景：布局被放进一个可缩宽度的容器里，触发容器断点而非视口断点 */
+    #frame { height: 100%; resize: horizontal; overflow: auto; min-width: 280px; max-width: 100%; border: 2px dashed #9ca3af; box-sizing: border-box; }
+    lm-layout { border: 1px solid #d1d5db; }
+    lm-panel { background: #f9fafb; border-inline-end: 1px solid #e5e7eb; }
+    lm-panel::part(header) { padding: .4rem .6rem; background: #e5e7eb; font-weight: 600; }
+    lm-panel::part(scroll) { padding: .6rem; }
+    .tall { height: 200vh; background: linear-gradient(#fff, #dbeafe); }
+  </style>
+</head>
+<body>
+  <toolbar>
+    <strong>布局记忆器</strong>
+    <button id="zoomOut">缩放 −</button>
+    <button id="zoomIn">缩放 ＋</button>
+    <button id="resetCurrent">重置当前断点</button>
+    <button id="resetAll">全部重置</button>
+    <span id="status"></span>
+  </toolbar>
+  <div class="stage">
+    <p>拖动虚线框右缘可改变容器宽度（容器断点）；旋转设备或拖窄窗口可切换视口断点与横竖屏。</p>
+    <div id="frame">
+      <lm-layout layout-id="demo" id="layout">
+        <lm-panel name="nav" label="导航" size="22" hide-below="sm">
+          <nav>
+            <p><a href="#a">链接 A</a></p>
+            <p><a href="#b">链接 B</a></p>
+            <button>导航按钮</button>
+            <div class="tall">长内容（嵌套滚动）</div>
+          </nav>
+        </lm-panel>
+        <lm-panel name="main" label="主内容" size="56">
+          <button>主区按钮 1</button>
+          <button>主区按钮 2</button>
+          <div class="tall">滚动我，然后切换断点再切回来，滚动位置会被记住。</div>
+        </lm-panel>
+        <lm-panel name="aside" label="侧栏" size="22" hide-below="md">
+          <button>侧栏按钮</button>
+          <div class="tall">窄屏时我会隐藏，焦点不会落进来。</div>
+        </lm-panel>
+      </lm-layout>
+    </div>
+  </div>
+  <script type="module">
+    import "../dist/index.js";
+
+    const layout = document.getElementById("layout");
+    const status = document.getElementById("status");
+    let zoom = 1;
+
+    const refresh = () => {
+      status.textContent =
+        `断点: ${layout.activeBreakpoint} · 缩放: ${Math.round(zoom * 100)}% · ` +
+        `方向: ${innerHeight > innerWidth ? "竖屏" : "横屏"}`;
+    };
+
+    layout.addEventListener("lm-breakpoint-change", refresh);
+    layout.addEventListener("lm-layout-applied", refresh);
+    layout.addEventListener("lm-layout-reset", refresh);
+
+    document.getElementById("zoomIn").onclick = () => { zoom = Math.min(3, zoom + 0.1); layout.setZoom(zoom); refresh(); };
+    document.getElementById("zoomOut").onclick = () => { zoom = Math.max(0.5, zoom - 0.1); layout.setZoom(zoom); refresh(); };
+    document.getElementById("resetCurrent").onclick = () => { layout.resetBreakpoint(); zoom = 1; refresh(); };
+    document.getElementById("resetAll").onclick = () => { layout.resetAll(); zoom = 1; refresh(); };
+    addEventListener("orientationchange", refresh);
+  </script>
+</body>
+</html>
