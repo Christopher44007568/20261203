@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Multi Tab Bar Demo</title>
+    <style>
+      body {
+        margin: 0;
+        background: #17181c;
+        color: #d6d9e0;
+        font: 14px/1.6 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 12px;
+        background: #202127;
+        border-bottom: 1px solid #14151a;
+      }
+      .toolbar button {
+        border: 1px solid #3a3d46;
+        border-radius: 5px;
+        background: #2b2d34;
+        color: #d6d9e0;
+        padding: 4px 12px;
+        cursor: pointer;
+      }
+      .toolbar button:hover { background: #34363e; }
+      .hint { padding: 10px 12px; color: #8a8f9c; font-size: 12px; }
+      #log {
+        margin: 12px;
+        padding: 10px;
+        background: #101116;
+        border-radius: 6px;
+        height: 140px;
+        overflow: auto;
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 12px;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <multi-tab-bar id="tabbar"></multi-tab-bar>
+    <div class="toolbar">
+      <button id="add">＋ 新建标签</button>
+      <button id="addLong">＋ 超长标题</button>
+      <button id="toggleDirty">切换未保存</button>
+      <button id="togglePin">固定/取消固定</button>
+      <button id="closeOthers">关闭其他</button>
+      <button id="closeRight">关闭右侧</button>
+      <button id="closeUnpinned">关闭所有未固定</button>
+      <button id="closeAll">全部关闭</button>
+      <button id="undo">撤销重排</button>
+    </div>
+    <div class="hint">
+      操作：←/→ 移动焦点，Enter 激活，Ctrl+←/→ 移动标签，Delete / Ctrl+W 关闭，Ctrl+Z 撤销重排；拖拽重排，双击固定；滚轮横向滚动。
+    </div>
+    <div id="log"></div>
+    <script type="module" src="./dist/demo.js"></script>
+  </body>
+</html>

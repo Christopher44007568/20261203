@@ -1,0 +1,27 @@
+{
+  "name": "multi-tab-bar",
+  "version": "0.1.0",
+  "description": "Scrollable, reorderable, pinnable multi-tab bar (Web Components + TypeScript)",
+  "main": "dist/tab-bar.js",
+  "scripts": {
+    "build": "tsc",
+    "serve": "npm run build && node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Christopher44007568/20261203.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Christopher44007568/20261203/issues"
+  },
+  "homepage": "https://github.com/Christopher44007568/20261203#readme",
+  "devDependencies": {
+    "happy-dom": "^21.0.4",
+    "typescript": "^7.0.2"
+  },
+  "types": "dist/tab-bar.d.ts"
+}
