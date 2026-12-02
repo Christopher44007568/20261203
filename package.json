@@ -1,0 +1,32 @@
+{
+  "name": "resizable-panel-workspace",
+  "version": "1.0.0",
+  "description": "Accessible resizable multi-panel workspace built with Web Components and TypeScript",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && vite build --config vite.demo.config.ts",
+    "preview": "vite preview --config vite.demo.config.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "e2e": "vite preview --config vite.demo.config.ts --port 5210 --strictPort & SERVER=$!; sleep 2; node scripts/e2e-smoke.mjs; STATUS=$?; kill \"$SERVER\" 2>/dev/null || true; exit \"$STATUS\""
+  },
+  "keywords": [
+    "web-components",
+    "split-view",
+    "resizable-panels",
+    "typescript",
+    "accessibility"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "happy-dom": "^15.11.7",
+    "playwright": "^1.65.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  }
+}

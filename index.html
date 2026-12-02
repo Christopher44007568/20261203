@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>可调整大小的多面板工作区 · Web Components</title>
+    <link rel="stylesheet" href="/src/demo.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>可调整大小的多面板工作区</h1>
+      <div class="toolbar" role="toolbar" aria-label="工作区操作">
+        <button type="button" id="save-button">保存布局</button>
+        <button type="button" id="reset-button">复位全部面板</button>
+        <button type="button" id="clear-button">清除已保存布局</button>
+        <span class="status" id="status" role="status" aria-live="polite"></span>
+      </div>
+    </header>
+
+    <main class="stage">
+      <split-workspace
+        id="main-workspace"
+        storage-key="demo-main"
+        auto-save
+        class="workspace"
+      >
+        <split-panel name="explorer" label="资源管理器" min-size="180">
+          <h2>资源管理器</h2>
+          <ul class="file-list">
+            <li>src/layout.ts</li>
+            <li>src/storage.ts</li>
+            <li>src/split-panel.ts</li>
+            <li>src/split-divider.ts</li>
+            <li>src/split-workspace.ts</li>
+          </ul>
+        </split-panel>
+
+        <split-panel name="editor" label="编辑器" min-size="240">
+          <h2>编辑器</h2>
+          <split-workspace
+            id="nested-workspace"
+            orientation="vertical"
+            storage-key="demo-nested"
+            auto-save
+            class="nested"
+          >
+            <split-panel name="code" label="代码区" min-size="120">
+              <p>代码区：拖动中间的分隔条可上下调整高度。</p>
+              <pre><code>const workspace = document.querySelector('#main-workspace');
+workspace.save();
+workspace.resetLayout();</code></pre>
+            </split-panel>
+            <split-panel name="terminal" label="终端" min-size="120">
+              <p>终端输出区域。</p>
+            </split-panel>
+          </split-workspace>
+        </split-panel>
+
+        <split-panel name="inspector" label="检查器" min-size="200">
+          <h2>检查器</h2>
+          <dl class="meta">
+            <dt>键盘操作</dt>
+            <dd>← → 微调 16px，Shift + 方向键 48px</dd>
+            <dt>边界</dt>
+            <dd>Home / End 直接移动到最小尺寸边界</dd>
+            <dt>复位</dt>
+            <dd>双击分隔条：相邻两面板均分</dd>
+          </dl>
+        </split-panel>
+      </split-workspace>
+    </main>
+
+    <section class="narrow-demo" aria-label="窄视口滚动演示">
+      <h2>窄容器滚动演示（420px，面板最小宽度合计 540px）</h2>
+      <div class="narrow-frame">
+        <split-workspace
+          id="narrow-workspace"
+          storage-key="demo-narrow"
+        >
+          <split-panel name="n1" label="窄面板一" min-size="180">
+            面板一
+          </split-panel>
+          <split-panel name="n2" label="窄面板二" min-size="180">
+            面板二
+          </split-panel>
+          <split-panel name="n3" label="窄面板三" min-size="180">
+            面板三
+          </split-panel>
+        </split-workspace>
+      </div>
+    </section>
+
+    <script type="module" src="/src/demo.ts"></script>
+  </body>
+</html>
