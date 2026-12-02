@@ -1,0 +1,26 @@
+{
+  "name": "svelte-progress-pauser",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Svelte + TypeScript progress pauser coordinating timers, polling and animations across tab hide, OS sleep and manual pause.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "svelte": "^5.60.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "@tsconfig/svelte": "^5.0.9",
+    "svelte-check": "^4.7.9",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
