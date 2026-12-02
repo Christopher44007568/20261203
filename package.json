@@ -1,0 +1,27 @@
+{
+  "name": "comment-thread-tree",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "长评论线程树：折叠子线程、未读筛选、跳转父评论、草稿与选择位置保持（Svelte 5 + TypeScript）",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "svelte-check --tsconfig ./tsconfig.json && vite build",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^6.2.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/svelte": "^5.4.2",
+    "@tsconfig/svelte": "^5.0.5",
+    "jsdom": "^31.0.1",
+    "svelte": "^5.43.8",
+    "svelte-check": "^4.3.4",
+    "typescript": "^5.9.0",
+    "vite": "^7.2.0",
+    "vitest": "^5.1.2"
+  }
+}
