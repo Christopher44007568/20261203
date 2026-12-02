@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>前端错误采集与审阅抽屉 Demo</title>
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <h1>错误采集 Demo</h1>
+        <p class="hint">
+          触发错误后点击右下角「错误审阅」。抽屉为非模态，打开后仍可在下方表单输入草稿，
+          清理错误不会影响草稿内容。
+        </p>
+
+        <div class="triggers">
+          <button type="button" id="trigger-script">触发脚本异常</button>
+          <button type="button" id="trigger-script-same">再触发同一脚本异常</button>
+          <button type="button" id="trigger-promise">触发未处理 Promise</button>
+          <button type="button" id="trigger-resource">触发资源加载失败</button>
+          <button type="button" id="trigger-manual">手动上报一条</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>业务草稿（独立于错误存储）</h2>
+        <form id="draft-form">
+          <label>标题
+            <input type="text" id="draft-title" placeholder="未保存的标题…" />
+          </label>
+          <label>内容
+            <textarea id="draft-body" rows="5" placeholder="随便输入，清理错误后内容仍然保留"></textarea>
+          </label>
+          <p class="hint" id="draft-status"></p>
+        </form>
+      </section>
+
+      <error-inspector data-storage-key="error-inspector:records"></error-inspector>
+    </main>
+    <script type="module" src="/src/demo/main.ts"></script>
+  </body>
+</html>
