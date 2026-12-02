@@ -1,0 +1,15 @@
+import { defineConfig } from 'vite';
+import { svelte } from '@sveltejs/vite-plugin-svelte';
+
+export default defineConfig({
+  plugins: [svelte()],
+  server: {
+    host: '127.0.0.1',
+    port: 5173,
+    strictPort: false
+  },
+  build: {
+    target: 'ES2022',
+    chunkSizeWarningLimit: 1200
+  }
+});
