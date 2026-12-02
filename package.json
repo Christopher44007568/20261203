@@ -1,0 +1,20 @@
+{
+  "name": "faceted-search-filter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "十万条本地记录的分面搜索筛选器（Web Components + TypeScript + Web Worker）",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}
