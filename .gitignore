@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.log
+verify/*.png
+.DS_Store
+*.local
