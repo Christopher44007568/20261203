@@ -1,0 +1,26 @@
+{
+  "name": "virtual-dnd-sorter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "10.4.1",
+    "@sveltejs/vite-plugin-svelte": "7.3.2",
+    "@testing-library/svelte": "5.4.2",
+    "@tsconfig/svelte": "5.0.9",
+    "happy-dom": "21.0.4",
+    "svelte": "5.59.2",
+    "svelte-check": "4.7.9",
+    "typescript": "6.0.3",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}
