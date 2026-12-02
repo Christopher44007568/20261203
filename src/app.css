@@ -1,0 +1,211 @@
+:root {
+  font-family:
+    Inter, "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #17211f;
+  background: #f3f2ed;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --ink: #17211f;
+  --ink-soft: #5c6662;
+  --ink-faint: #8b938f;
+  --paper: #fffefb;
+  --canvas: #f3f2ed;
+  --line: #e6e5df;
+  --line-strong: #d8d8d0;
+  --forest: #14201d;
+  --forest-soft: #1e2d28;
+  --mint: #b9f3d0;
+  --mint-strong: #45d48a;
+  --orange: #f29b58;
+  --violet: #9077df;
+  --danger: #d45858;
+  --shadow-sm: 0 1px 2px rgba(23, 33, 31, 0.05);
+  --shadow-md: 0 12px 32px rgba(30, 45, 40, 0.1), 0 2px 8px rgba(30, 45, 40, 0.06);
+  --shadow-lg: 0 28px 70px rgba(17, 29, 25, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  min-width: 1080px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 0%, rgba(185, 243, 208, 0.2), transparent 28%),
+    var(--canvas);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+button,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #57c78a;
+  outline-offset: 2px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  color: #14201d;
+  background: #b9f3d0;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: #c7cac3;
+  background-clip: padding-box;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  cursor: pointer;
+  transition: 150ms ease;
+}
+
+.icon-button:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+  background: #f8f8f4;
+}
+
+.ghost-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 11px;
+  color: #46514d;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  cursor: pointer;
+  transition: 150ms ease;
+}
+
+.ghost-button:hover {
+  background: #ecece6;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  color: #f8fffb;
+  font-size: 12.5px;
+  font-weight: 650;
+  border: 1px solid #14201d;
+  border-radius: 9px;
+  background: #1c2b26;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.14), inset 0 1px rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: 150ms ease;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: #293a34;
+  transform: translateY(-1px);
+}
+
+.primary-button:disabled {
+  color: #a5ada9;
+  border-color: #e1e1da;
+  background: #ecece7;
+  box-shadow: none;
+}
+
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 13px;
+  color: #35403c;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: #fffefb;
+  cursor: pointer;
+  transition: 150ms ease;
+}
+
+.secondary-button:hover {
+  border-color: #bfc3bc;
+  background: #f9f9f5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
