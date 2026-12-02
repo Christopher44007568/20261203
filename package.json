@@ -1,0 +1,27 @@
+{
+  "name": "lit-scroll-anchor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lit + TypeScript long-list scroll anchor with grouped fallback",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lit": "^3.2.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "happy-dom": "^15.11.7",
+    "playwright": "^1.65.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}
