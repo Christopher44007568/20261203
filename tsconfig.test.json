@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["vite/client", "vitest/globals", "node"],
+    "noUnusedLocals": false
+  },
+  "include": ["src/**/*.test.ts", "src/sync/testing.ts"],
+  "exclude": []
+}
