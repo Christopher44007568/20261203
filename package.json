@@ -1,0 +1,25 @@
+{
+  "name": "async-race-coordinator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "跨查询组件的异步竞态协调器（Vue 3 + TypeScript + 本地延迟模拟器）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "jsdom": "^31.0.1",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.14"
+  }
+}
