@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 99,
+  "app": {
+    "name": "来自未来的配置",
+    "environment": "production"
+  },
+  "theme": {
+    "mode": "dark",
+    "primaryColor": "#ef4444",
+    "radius": 99,
+    "density": "compact"
+  },
+  "features": {
+    "newDashboard": true,
+    "betaSearch": true,
+    "maintenanceMode": false,
+    "maxRecentItems": 999
+  },
+  "api": {
+    "baseUrl": "https://api.aurora.example.com/future",
+    "timeoutMs": 999999,
+    "retries": 9,
+    "mock": false
+  },
+  "locale": {
+    "language": "zh-CN",
+    "timezone": "Asia/Shanghai",
+    "dateFormat": "YYYY-MM-DD"
+  },
+  "dashboard": {
+    "pageSize": 999,
+    "refreshIntervalMs": 1,
+    "widgets": ["stats", "chart", "feed", "tasks"],
+    "showWelcome": true
+  }
+}

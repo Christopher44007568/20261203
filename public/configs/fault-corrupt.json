@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 3,
+  "api": {
+    "baseUrl": "https://api.aurora.example.com/v2",
+    "timeoutMs": 8000,
+    "retries": 2,
+    "mock": true,
+
+  "theme": { "primaryColor": "#6366f1",
+}

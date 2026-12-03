@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "app": {
+    "name": "Aurora 运营控制台",
+    "environment": "production"
+  },
+  "theme": {
+    "mode": "dark",
+    "primaryColor": "#6366f1",
+    "radius": 12
+  },
+  "features": {
+    "newDashboard": true,
+    "betaSearch": false,
+    "maintenanceMode": false
+  },
+  "api": {
+    "baseUrl": "https://api.aurora.example.com/v2",
+    "timeoutMs": 8000,
+    "retries": 2
+  },
+  "locale": {
+    "language": "zh-CN",
+    "timezone": "Asia/Shanghai"
+  },
+  "dashboard": {
+    "pageSize": 6,
+    "refreshIntervalMs": 5000,
+    "widgets": ["overview", "activity"],
+    "showWelcome": true
+  }
+}

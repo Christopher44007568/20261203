@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 3,
+  "app": {
+    "name": "Aurora 运营控制台",
+    "environment": "production"
+  },
+  "theme": {
+    "mode": "dark",
+    "primaryColor": "#6366f1",
+    "radius": 12,
+    "density": "comfortable",
+    "legacyAccent": "#ff7a45"
+  },
+  "features": {
+    "newDashboard": true,
+    "betaSearch": false,
+    "maintenanceMode": false,
+    "maxRecentItems": 8,
+    "legacyBilling": false
+  },
+  "api": {
+    "baseUrl": "https://api.aurora.example.com/v2",
+    "timeoutMs": 8000,
+    "retries": 2,
+    "mock": true
+  },
+  "locale": {
+    "language": "zh-CN",
+    "timezone": "Asia/Shanghai",
+    "dateFormat": "YYYY-MM-DD"
+  },
+  "dashboard": {
+    "pageSize": 6,
+    "refreshIntervalMs": 5000,
+    "widgets": ["stats", "chart", "feed", "tasks"],
+    "showWelcome": true
+  },
+  "analytics": {
+    "trackingId": "UA-AURORA-2026",
+    "enabled": true
+  },
+  "experimentFlags": ["new-checkout", "ai-search"]
+}

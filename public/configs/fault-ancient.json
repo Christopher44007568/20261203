@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "appName": "Aurora 旧版控制台",
+  "env": "production",
+  "theme": {
+    "primary": "#0ea5e9",
+    "dark": true,
+    "radius": 8
+  },
+  "features": {
+    "dashboard": true,
+    "search": true
+  },
+  "api": {
+    "endpoint": "https://old-api.aurora.example.com",
+    "timeout": 5000,
+    "retry": 1
+  },
+  "locale": {
+    "lang": "zh"
+  },
+  "dashboard": {
+    "pageSize": 10,
+    "refresh": 3000,
+    "widgets": ["overview", "feed"]
+  }
+}
