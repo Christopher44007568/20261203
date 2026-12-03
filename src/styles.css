@@ -1,0 +1,16 @@
+:root {
+  color-scheme: light;
+  --accent: #2563eb;
+  --border: #e2e8f0;
+  --muted: #64748b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f1f5f9;
+  min-height: 100vh;
+}
