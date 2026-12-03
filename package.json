@@ -1,0 +1,29 @@
+{
+  "name": "network-state-app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "统一的浏览器在线/离线/慢网络/恢复状态管理（Svelte + TypeScript）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^5.0.3",
+    "jsdom": "^26.0.0",
+    "svelte": "^5.20.0",
+    "svelte-check": "^4.1.4",
+    "typescript": "~5.7.3",
+    "vite": "^6.0.7",
+    "vitest": "^3.0.4"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true
+  },
+  "dependencies": {
+    "esbuild": "^0.25.12"
+  }
+}
