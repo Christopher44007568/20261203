@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>List focus keeper — Lit + TypeScript</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 2rem;
+        background: #f8fafc;
+        font-family: system-ui, sans-serif;
+      }
+      h1 {
+        font-size: 1.25rem;
+      }
+      .hint {
+        color: #475569;
+        font-size: 0.9rem;
+        max-width: 560px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Filterable list with focus / selection / scroll preservation</h1>
+    <p class="hint">
+      Focus a row, scroll down, then hit Refresh repeatedly. Delete the focused
+      row or batch-delete selections; focus moves to the nearest neighbor and
+      the polite live region announces the final result once.
+    </p>
+    <focus-keeper-list></focus-keeper-list>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
