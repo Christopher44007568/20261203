@@ -1,0 +1,26 @@
+{
+  "name": "lit-adapter-switcher",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lit + TypeScript 本地数据适配器切换实验台：固定样例 / 延迟响应 / 失败响应三模切换，状态一致、在途取消、分区恢复与幂等重试。",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx scripts/verify-logic.ts",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "verify:logic": "tsx scripts/verify-logic.ts",
+    "smoke:browser": "node scripts/browser-smoke.mjs"
+  },
+  "dependencies": {
+    "lit": "^3.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "playwright-core": "^1.65.2",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.2",
+    "vite": "^6.3.5"
+  }
+}
