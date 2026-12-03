@@ -1,0 +1,62 @@
+:root {
+  font-family:
+    Inter, 'Avenir Next', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    sans-serif;
+  color: #17231d;
+  background: #f3f1ea;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --ink: #17231d;
+  --muted: #66716a;
+  --soft-muted: #8b938d;
+  --accent: #427a62;
+  --accent-dark: #235642;
+  --accent-soft: #e9f2ec;
+  --line: rgba(37, 55, 46, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background:
+    radial-gradient(circle at 88% 7%, rgba(191, 219, 202, 0.28), transparent 31%),
+    radial-gradient(circle at 3% 88%, rgba(235, 215, 178, 0.25), transparent 29%),
+    #f3f1ea;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.22)),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 119px,
+      rgba(28, 47, 38, 0.022) 120px
+    );
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid #3f8667;
+  outline-offset: 2px;
+}
+
+::selection {
+  background: #c9e4d5;
+  color: #163d2d;
+}
